@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Agro Forte, Futuro Sustentável</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm;
+            background-color: #FCFBF9;
+            @bottom-right {
+                content: counter(page);
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                font-size: 9pt;
+                color: #7A6F66;
+            }
+            @bottom-left {
+                content: "Agro Forte, Futuro Sustentável";
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                font-size: 9pt;
+                color: #7A6F66;
+            }
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #332C26;
+            background-color: #FCFBF9;
+        }
+
+        /* Cover & Header styling using negative margins to break into page margins beautifully */
+        .header-banner {
+            margin: -20mm -15mm 25px -15mm;
+            padding: 40px 20mm;
+            background-color: #39b650;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMjAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj4KICAgIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMkU1QTM2IiAvPgogICAgPHBhdGggZD0iTTAsMTUwIFEyMDAsMTAwIDQwMCwxNjAgVDgwMCwxMjAgTDgwMCwyMDAgTDAsMjAwIFoiIGZpbGw9IiM0QTNCMzIiIG9wYWNpdHk9IjAuOCIvPgogICAgPHBhdGggZD0iTTAsMTMwIFEzMDAsMTgwIDUwMCwxMjAgVDgwMCwxNTAgTDgwMCwyMDAgTDAsMjAwIFoiIGZpbGw9IiM1NTZCMkYiIG9wYWNpdHk9IjAuNSIvPgogICAgPGNpcmNsZSBjeD0iNzAwIiBjeT0iNjAiIHI9IjMwIiBmaWxsPSIjRjRFNkQ2IiBvcGFjaXR5PSIwLjIiIC8+Cjwvc3ZnPg==');
+            background-size: cover;
+            background-position: center;
+            color: #FFFFFF;
+            text-align: center;
+        }
+
+        .header-banner h1 {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 24pt;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            color: #FFFFFF;
+        }
+
+        .header-banner .subtitle {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 13pt;
+            font-weight: 300;
+            margin: 0;
+            color: #E8EFE9;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .meta-container {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #E6DFD5;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 10pt;
+            color: #7A6F66;
+        }
+
+        h2 {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 15pt;
+            color: #25d345;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4A3B32;
+            padding-left: 10px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 12pt;
+            color: #4A3B32;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background-color: #F1ECE6;
+            border-right: 4px solid #33b84b;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+            page-break-inside: avoid;
+        }
+
+        /* Two column simulation using tables for WeasyPrint layout reliability */
+        .layout-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .layout-table td {
+            vertical-align: top;
+            padding: 0;
+        }
+
+        .layout-table .content-cell {
+            padding-right: 20px;
+        }
+
+        .layout-table .image-cell {
+            width: 40%;
+            text-align: center;
+        }
+
+        .embedded-image {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 6px;
+            border: 1px solid #E6DFD5;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .image-caption {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 8.5pt;
+            color: #7A6F66;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        ul {
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .footer-note {
+            margin-top: 50px;
+            padding-top: 15px;
+            border-top: 1px solid #E6DFD5;
+            text-align: center;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 9pt;
+            color: #998E85;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-banner">
+        <h1>Agro Forte, Futuro Sustentável</h1>
+        <div class="subtitle">Equilíbrio entre Produção e Meio Ambiente</div>
+    </div>
+
+    <div class="meta-container">
+        <span>Documento Técnico de Diretrizes Estratégicas</span> &nbsp;|&nbsp; <span>Sustentabilidade e Produtividade</span>
+    </div>
+
+    <h2>1. Introdução: O Desafio da Nova Era Agrícola</h2>
+    <p>
+        O grande desafio do século XXI para o setor do agronegócio não reside apenas no aumento bruto dos índices de produtividade, mas sim na sofisticação dos métodos produtivos para assegurar a perenidade dos ecossistemas. O conceito de <strong>"Agro Forte"</strong> caminha lado a lado com a preservação ambiental, estabelecendo que a segurança alimentar global depende visceralmente da estabilidade climática e da saúde do solo.
+    </p>
+
+    <div class="highlight-box">
+        "O equilíbrio entre a eficiência econômica no campo e a conservação dos recursos naturais não é apenas uma meta de conformidade regulatória, mas a única garantia de viabilidade para as futuras gerações agrícolas."
+    </div>
+
+    <h2>2. Pilares da Produção Sustentável</h2>
+    <p>
+        Para materializar essa sinergia, o setor adota práticas rigorosas baseadas em três pilares fundamentais: tecnologia regenerativa, otimização de recursos hídricos e preservação ativa de biomas nativos.
+    </p>
+
+    <table class="layout-table">
+        <tr>
+            <td class="content-cell">
+                <h3>Tecnologia e Monitoramento de Precisão</h3>
+                <p>
+                    A agricultura de precisão utiliza sensores de solo, inteligência computacional e imagens via satélite para aplicar insumos estritamente onde e quando necessário. Isso reduz drasticamente o desperdício quimizado e evita a contaminação de lençóis freáticos, maximizando o rendimento por hectare sem expandir a fronteira agrícola sobre áreas florestais.
+                </p>
+                <h3>Manejo Integrado e Bioinsumos</h3>
+                <p>
+                    O uso de defensores biológicos e a rotação de culturas fortalecem a microbiota da terra, criando defesas naturais contra pragas e promovendo a fixação de nitrogênio de forma orgânica e regenerativa.
+                </p>
+            </td>
+            <td class="image-cell">
+                <img class="embedded-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIiB3aWR0aD0iMTAwJSI+CiAgICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iI0Y5RjhGNiIgcng9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMTAiIHI9IjUwIiBmaWxsPSIjRThFRkU5IiBzdHJva2U9IiMyRTVBMzYiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPCEtLSBQbGFudCBpY29uIGluc2lkZSAtLT4KICAgIDxwYXRoIGQ9Ik0yMDAsMTQwIEMxODAsMTEwIDE4MCw4MCAyMDAsNzAgQzIyMCw4MCAyMjAsMTEwIDIwMCwxNDAiIGZpbGw9IiMzQjdBNTciIC8+CiAgICA8cGF0aCBkPSJNMjAwLDExMCBDMjE1LDEwMCAyMzAsMTAwIDIzNSwxMTAgQzIzMCwxMjAgMjE1LDEyMCAyMDAsMTEwIiBmaWxsPSIjNTU2QjJGIiAvPgogICAgPHBhdGggZD0iTTIwMCwxMjAgQzE4NSwxMTAgMTcwLDExMCAxNjUsMTIwIEMxNzAsMTMwIDE4NSwxMzAgMjAwLDEyMCIgZmlsbD0iIzU1NkIyRiIgLz4KICAgIDwhLS0gR2VhciBvciB0ZWNoIHJpbmcgLS0+CiAgICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMTAiIHI9IjY1IiBmaWxsPSJub25lIiBzdHJva2U9IiM0QTNCMzIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CiAgICA8IS0tIFRleHQgbGFiZWxzIHNpbXVsYXRpb24gLS0+CiAgICA8cmVjdCB4PSI1MCIgeT0iMTk1IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjNEEzQjMyIiBvcGFjaXR5PSIwLjMiLz4KICAgIDxyZWN0IHg9IjEwMCIgeT0iMjEwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjMkU1QTM2IiBvcGFjaXR5PSIwLjMiLz4KPC9zdmc+" alt="Tecnologia no Campo">
+                <div class="image-caption">Figura 1: Ecossistema digital e biotecnologia integrados ao manejo do solo.</div>
+            </td>
+        </tr>
+    </table>
+
+    <h2>3. O Equilíbrio Dinâmico: Produção vs. Conservação</h2>
+    <p>
+        A harmonia sistêmica é obtida por meio de métricas em que o ativo ambiental é computado como parte do patrimônio produtivo da propriedade. Áreas de Preservação Permanente (APPs) e Reservas Legais atuam como provedoras de serviços ecossistêmicos cruciais, regulando o microclima local, garantindo a polinização das lavouras por insetos nativos e controlando a erosão hídrica de forma natural.
+    </p>
+
+    <table class="layout-table">
+        <tr>
+            <td class="image-cell" style="padding-right: 20px; padding-left: 0;">
+                <img class="embedded-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIiB3aWR0aD0iMTAwJSI+CiAgICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iI0Y5RjhGNiIgcng9IjEwIi8+CiAgICA8IS0tIEJhc2UgYW5kIFBpbGxhciAtLT4KICAgIDxwYXRoIGQ9Ik0xODUsMjEwIEwyMTUsMjEwIEwyMDUsOTAgTDE5NSw5MCBaIiBmaWxsPSIjNEEzQjMyIiAvPgogICAgPHJlY3QgeD0iMTYwIiB5PSIyMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiM0QTNCMzIiIC8+CiAgICA8IS0tIEJlYW0gLS0+CiAgICA8bGluZSB4MT0iMTAwIiB5MT0iMTAwIiB4Mj0iMzAwIiB5Mj0iMTAwIiBzdHJva2U9IiM0QTNCMzIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjYiIGZpbGw9IiMzQjdBNTciIC8+CiAgICA8IS0tIExlZnQgUGxhdGUgKFByb2R1Y3Rpb24pIC0tPgogICAgPGxpbmUgeDE9IjEwMCIgeTE9IjEwMCIgeDI9IjcwIiB5Mj0iMTYwIiBzdHJva2U9IiM4QjVBMkIiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxsaW5lIHgxPSIxMDAiIHkxPSIxMDAiIHgyPSIxMzAiIHkyPSIxNjAiIHN0cm9rZT0iIzhCNUEyQiIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPHBhdGggZD0iTTYwLDE2MCBMMTQwLDE2MCBRMjAwLDE2NSAxNDAsMTY1IEw2MCwxNjUgWiIgZmlsbD0iIzhCNUEyQiIgLz4KICAgIDwhLS0gV2hlYXQgc3ltYm9sIG9uIGxlZnQgLS0+CiAgICA8cGF0aCBkPSJNOTUsMTUwIFExMDAsMTMwIDEwNSwxMTUgUTEwMCwxMzAgOTUsMTUwIiBmaWxsPSIjRDJCNDhDIiBzdHJva2U9IiM0QTNCMzIiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPCEtLSBSaWdodCBQbGF0ZSAoRW52aXJvbm1lbnQpIC0tPgogICAgPGxpbmUgeDE9IjMwMCIgeTE9IjEwMCIgeDI9IjI3MCIgeTI9IjE2MCIgc3Ryb2tlPSIjMkU1QTM2IiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8bGluZSB4MT0iMzAwIiB5MT0iMTAwIiB4Mj0iMzMwIiB5Mj0iMTYwIiBzdHJva2U9IiMyRTVBMzYiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxwYXRoIGQ9Ik0yNjAsMTYwIEwzNDAsMTYwIFEyMDAsMTY1IDM0MCwxNjUgTDI2MCwxNjUgWiIgZmlsbD0iIzJFNUEzNiIgLz4KICAgIDwhLS0gTGVhZiBzeW1ib2wgb24gcmlnaHQgLS0+CiAgICA8cGF0aCBkPSJNMzAwLDE1NSBDMjkwLDE0MCAyOTAsMTI1IDMwMCwxMjAgQzMxMCwxMjUgMzEwLDE0MCAzMDAsMTU1IiBmaWxsPSIjNTU2QjJGIiAvPgo8L3N2Zz4=" alt="Equilíbrio Agroambiental">
+                <div class="image-caption">Figura 2: Representação conceitual do balanço equilibrado entre produção econômica e proteção ambiental.</div>
+            </td>
+            <td class="content-cell" style="padding-right: 0;">
+                <h3>Benefícios Diretos da Conservação:</h3>
+                <ul>
+                    <li><strong>Regulação Hidrológica:</strong> Matas ciliares preservadas garantem a vazão constante e a qualidade dos rios que abastecem os sistemas de irrigação.</li>
+                    <li><strong>Sequestro de Carbono:</strong> Práticas como o Plantio Direto e a Integração Lavoura-Pecuária-Floresta (ILPF) transformam o solo em um sumidouro de gases de efeito estufa.</li>
+                    <li><strong>Valorização de Mercado:</strong> Commodities produzidas sob critérios rigorosos de sustentabilidade ganham preferência e prêmios de valor nos mercados internacionais mais exigentes.</li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+    <h2>4. Bioeconomia e Economia Circular no Agronegócio</h2>
+    <p>
+        O reaproveitamento integral de resíduos configura o ápice do modelo sustentável. Subprodutos que antes representavam passivos ambientais — como a vinhaça, esterco animal e palhadas — passam por processos de transformação industrial e biológica para gerar novos vetores de valor, reduzindo custos operacionais e dependência de insumos externos minerais.
+    </p>
+
+    <table class="layout-table">
+        <tr>
+            <td class="content-cell">
+                <p>
+                    A conversão de biomassa e de dejetos orgânicos em biogás e biometano exemplifica perfeitamente a transição energética do campo. As propriedades rurais deixam de ser apenas consumidoras para tornarem-se autossuficientes ou até fornecedoras de energia limpa para a matriz elétrica nacional, fechando o ciclo de carbono com máxima eficiência econômica e impacto ambiental nulo.
+                </p>
+            </td>
+            <td class="image-cell">
+                <img class="embedded-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIiB3aWR0aD0iMTAwJSI+CiAgICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iI0Y5RjhGNiIgcng9IjEwIi8+CiAgICA8IS0tIENpcmN1bGFyIGFycm93cyAtLT4KICAgIDxwYXRoIGQ9Ik0yMDAsNTAgQTYwLDYwIDAgMCwxIDI2MCwxMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJFNUEzNiIgc3Ryb2tlLXdpZHRoPSI0IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogICAgPHBhdGggZD0iTTI2MCwxMTAgQTYwLDYwIDAgMCwxIDIwMCwxNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNCN0E1NyIgc3Ryb2tlLXdpZHRoPSI0IiAvPgogICAgPHBhdGggZD0iTTIwMCwxNzAgQTYwLDYwIDAgMCwxIDE0MCwxMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRBM0IzMiIgc3Ryb2tlLXdpZHRoPSI0IiAvPgogICAgPHBhdGggZD0iTTE0MCwxMTAgQTYwLDYwIDAgMCwxIDIwMCw1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOEI1QTJCIiBzdHJva2Utd2lkdGg9IjQiIC8+CiAgICA8IS0tIENlbnRlciB0ZXh0L2ljb24gLS0+CiAgICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMTAiIHI9IjM1IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNFOEVGRTkiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iMjAwIiB5PSIxMTQiIGZvbnQtZmFtaWx5PSInSGVsdmV0aWNhIE5ldWUnLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMyRTVBMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkVDTzwvdGV4dD4KICAgIDwhLS0gTXVsdGktbm9kZSBsYWJlbHMgLS0+CiAgICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSI1MCIgcj0iOCIgZmlsbD0iIzJFNUEzNiIvPgogICAgPGNpcmNsZSBjeD0iMjYwIiBjeT0iMTEwIiByPSI4IiBmaWxsPSIjM0I3QTU3Ii8+CiAgICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxNzAiIHI9IjgiIGZpbGw9IiM0QTNCMzIiLz4KICAgIDxjaXJjbGUgY3g9IjE0MCIgY3k9IjExMCIgcj0iOCIgZmlsbD0iIzhCNUEyQiIvPgo8L3N2Zz4=" alt="Economia Circular">
+                <div class="image-caption">Figura 3: Ciclo regenerativo de resíduos e geração de bioenergia no ecossistema agro.</div>
+            </td>
+        </tr>
+    </table>
+
+    <h2>5. Conclusão</h2>
+    <p>
+        O fortalecimento do agronegócio não depende da supressão do meio ambiente, mas sim da sua perfeita conservação. O "Agro Forte" contemporâneo consolida-se através da ciência, da ética produtiva e do entendimento de que a terra é um organismo vivo cuja longevidade dita diretamente o sucesso econômico do produtor e a estabilidade do planeta.
+    </p>
+
+    <div class="footer-note">
+        Desenvolvido com foco em Diretrizes Ambientais e Governança Corporativa (ESG) para o Campo.
+    </div>
+
+</body>
+</html>
